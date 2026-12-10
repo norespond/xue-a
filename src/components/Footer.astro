@@ -1,0 +1,59 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <a class="site-footer__brand" href="/" aria-label="返回首页">
+      <img src="/images/logo.png" alt="雪华的小廟" width="290" height="90" loading="lazy" />
+    </a>
+    <p class="site-footer__note">把喜欢的故事、CG 与旋律，安静地收在这里。</p>
+    <p class="site-footer__meta">Copyright © {year} 雪华的小廟 · 以喜欢的方式收藏</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    z-index: 2;
+    padding: clamp(36px, 5vw, 58px) 0 clamp(28px, 4vw, 40px);
+    border-top: 1px solid var(--line);
+    background: linear-gradient(180deg, transparent, var(--panel-soft));
+  }
+
+  .site-footer__inner {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    width: min(100% - clamp(32px, 6vw, 72px), var(--maxw));
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .site-footer__brand img {
+    width: auto;
+    height: 38px;
+    object-fit: contain;
+    opacity: 0.78;
+    transition: opacity 0.2s var(--ease);
+  }
+
+  :global(html[data-theme='light']) .site-footer__brand img {
+    filter: invert(1);
+  }
+
+  .site-footer__brand:hover img {
+    opacity: 1;
+  }
+
+  .site-footer__note {
+    color: var(--ink-soft);
+    font-size: 13px;
+  }
+
+  .site-footer__meta {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+</style>

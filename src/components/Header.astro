@@ -1,0 +1,190 @@
+---
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isHome = path === '/';
+---
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="/" aria-label="雪华的小廟 · 首页">
+      <img src="/images/logo.png" alt="雪华的小廟" width="290" height="90" />
+    </a>
+
+    <nav class="site-nav" aria-label="主导航">
+      <a href="/" class:list={[{ 'is-active': isHome }]}>首页</a>
+      <a href="/#collections">收藏</a>
+      <a class="site-nav__more" href="/game/000/">个人收藏</a>
+    </nav>
+
+    <div class="site-tools">
+      <button class="icon-btn" type="button" data-snow-toggle aria-pressed="false" aria-label="飘雪效果" title="飘雪效果">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2v20M4.2 6.5l15.6 11M4.2 17.5l15.6-11" />
+          <path d="M12 6.2 9.6 4M12 6.2 14.4 4M12 17.8 9.6 20M12 17.8l2.4 2.2" />
+        </svg>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深浅色" title="切换深浅色">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6" />
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 14.4A8.4 8.4 0 1 1 9.6 4a6.8 6.8 0 0 0 10.4 10.4Z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--header-h);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    backdrop-filter: blur(18px) saturate(1.3);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 40px);
+    width: min(100% - clamp(32px, 6vw, 72px), var(--maxw));
+    height: 100%;
+    margin-inline: auto;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    flex: none;
+  }
+
+  .brand img {
+    width: auto;
+    height: 40px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 14px rgba(127, 157, 255, 0.25));
+  }
+
+  :global(html[data-theme='light']) .brand img {
+    filter: invert(1) drop-shadow(0 4px 14px rgba(95, 116, 232, 0.22));
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2.4vw, 30px);
+    font-size: 14px;
+  }
+
+  .site-nav a {
+    position: relative;
+    padding: 6px 2px;
+    color: var(--ink-soft);
+    transition: color 0.2s var(--ease);
+  }
+
+  .site-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--grad);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .site-nav a:hover,
+  .site-nav a.is-active {
+    color: var(--ink);
+  }
+
+  .site-nav a:hover::after,
+  .site-nav a.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .site-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+  }
+
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--panel-soft);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+  }
+
+  .icon-btn:hover {
+    border-color: var(--line-strong);
+    background: var(--grad-soft);
+    color: var(--ink);
+  }
+
+  .icon-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .icon-btn[data-snow-toggle][aria-pressed='false'] {
+    color: var(--muted);
+    opacity: 0.62;
+  }
+
+  .icon-moon {
+    display: none;
+  }
+
+  :global(html[data-theme='light']) .icon-sun {
+    display: none;
+  }
+
+  :global(html[data-theme='light']) .icon-moon {
+    display: block;
+  }
+
+  @media (max-width: 760px) {
+    .site-nav__more {
+      display: none;
+    }
+
+    .brand img {
+      height: 32px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .site-nav {
+      gap: 12px;
+      font-size: 13px;
+    }
+  }
+</style>

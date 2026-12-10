@@ -1,0 +1,83 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "aoi02.moc3",
+		"Textures": [
+			"aoi02.4096/texture_00.png"
+		],
+		"Physics": "aoi02.physics3.json",
+		"DisplayInfo": "aoi02.cdi3.json",
+		"Motions": {
+			"Idle": [
+				{
+					"File": "aoi02.idle.motion3.json"
+				},
+				{
+					"File": "aoi02.idleCute.motion3.json"
+				}
+			],
+			"Blink": [
+				{
+					"File": "aoi02.blink.motion3.json"
+				}
+			],
+			"Nod": [
+				{
+					"File": "aoi02.nod.motion3.json"
+				}
+			],
+			"Shake": [
+				{
+					"File": "aoi02.shake.motion3.json"
+				}
+			],
+			"Crouch": [
+				{
+					"File": "aoi02.crouch.motion3.json"
+				}
+			],
+			"WeightShift": [
+				{
+					"File": "aoi02.weightShift.motion3.json"
+				}
+			],
+			"Shy": [
+				{
+					"File": "aoi02.shy.motion3.json"
+				}
+			],
+			"HeadTilt": [
+				{
+					"File": "aoi02.headTilt.motion3.json"
+				}
+			],
+			"Cheer": [
+				{
+					"File": "aoi02.cheer.motion3.json"
+				}
+			],
+			"Sway": [
+				{
+					"File": "aoi02.sway.motion3.json"
+				}
+			]
+		}
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "EyeBlink",
+			"Ids": [
+				"ParamEyeLOpen",
+				"ParamEyeROpen"
+			]
+		},
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": [
+				"ParamMouthOpenY"
+			]
+		}
+	]
+}

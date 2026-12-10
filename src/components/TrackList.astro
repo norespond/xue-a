@@ -1,0 +1,336 @@
+---
+import type { GameDetail } from '../lib/game-data';
+
+type Props = {
+  game: GameDetail;
+};
+
+const { game } = Astro.props;
+
+const playable = game.tracks.filter((track) => track.available).length;
+const pending = game.tracks.filter((track) => track.pending).length;
+const missing = game.tracks.length - playable - pending;
+
+const payload = {
+  gameId: game.id,
+  title: game.title,
+  cover: game.cover,
+  tracks: game.tracks.map((track) => ({
+    name: track.name,
+    src: track.src,
+    cover: track.cover,
+    source: track.source,
+    available: track.available,
+  })),
+};
+---
+
+<section class="tracks" data-tracks data-game-id={game.id} data-playlist={JSON.stringify(payload)}>
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">SOUNDTRACK</p>
+      <h2>音乐收藏</h2>
+    </div>
+    <div class="tracks__head-extra">
+      <p class="section-count">{playable} / {game.tracks.length} 首可播放</p>
+      {
+        playable > 0 && (
+          <button class="btn btn--primary" type="button" data-play-all>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5.4v13.2L19 12z" fill="currentColor" stroke="none" />
+            </svg>
+            播放全部
+          </button>
+        )
+      }
+    </div>
+  </div>
+
+  {
+    game.tracks.length === 0 ? (
+      <p class="empty">这里还没有音乐。</p>
+    ) : (
+      <ol class="track-list">
+        {game.tracks.map((track, index) => (
+          <li class="track" data-track data-index={index}>
+            <span class="track__index" aria-hidden="true">
+              <span class="track__num">{String(index + 1).padStart(2, '0')}</span>
+              <span class="track__bars">
+                <i />
+                <i />
+                <i />
+              </span>
+            </span>
+
+            <span class="track__art">
+              {track.cover ? (
+                <img src={track.cover} alt="" loading="lazy" decoding="async" />
+              ) : (
+                <span class="track__art-fallback" aria-hidden="true">♪</span>
+              )}
+            </span>
+
+            <span class="track__text">
+              <span class="track__name">{track.name}</span>
+              <span class="track__sub">
+                {track.source || (track.pending ? '待补充音频地址' : track.available ? '来源未注明' : '本地音频文件缺失')}
+              </span>
+            </span>
+
+            {!track.available && <span class="track__badge">{track.pending ? '待补充' : '文件缺失'}</span>}
+
+            <button
+              class="track__play"
+              type="button"
+              data-track-play
+              data-index={index}
+              disabled={!track.available}
+              aria-label={`播放 ${track.name}`}
+            >
+              <svg class="track__icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5.4v13.2L19 12z" fill="currentColor" stroke="none" />
+              </svg>
+              <svg class="track__icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8.5 5.5h3v13h-3zM12.5 5.5h3v13h-3z" fill="currentColor" stroke="none" />
+              </svg>
+            </button>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+
+  {
+    (pending > 0 || missing > 0) && (
+      <p class="tracks__note">
+        {pending > 0 && `${pending} 首曲目还在等待音频地址。`}
+        {missing > 0 && `${missing} 首曲目的本地音频文件不存在。`}
+      </p>
+    )
+  }
+</section>
+
+<style>
+  .tracks__head-extra {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .tracks__head-extra .btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .track-list {
+    display: grid;
+    gap: 6px;
+  }
+
+  .track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1.6vw, 16px);
+    padding: 8px clamp(10px, 1.4vw, 16px);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+  }
+
+  .track:hover {
+    background: var(--panel-soft);
+    border-color: var(--line);
+  }
+
+  .track.is-active {
+    background: var(--grad-soft);
+    border-color: var(--line-strong);
+  }
+
+  .track__index {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 26px;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .track__bars {
+    position: absolute;
+    display: none;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+  }
+
+  .track__bars i {
+    display: block;
+    width: 2px;
+    height: 100%;
+    border-radius: 1px;
+    background: var(--accent);
+    transform-origin: bottom;
+    animation: track-bar 0.9s ease-in-out infinite;
+  }
+
+  .track__bars i:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .track__bars i:nth-child(3) {
+    animation-delay: 0.45s;
+  }
+
+  @keyframes track-bar {
+    0%,
+    100% {
+      transform: scaleY(0.35);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+
+  .track.is-playing .track__num {
+    visibility: hidden;
+  }
+
+  .track.is-playing .track__bars {
+    display: flex;
+  }
+
+  .track__art {
+    display: block;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: var(--panel-soft);
+  }
+
+  .track__art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .track__art.is-broken img {
+    display: none;
+  }
+
+  .track__art-fallback {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  .track__text {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .track__name {
+    overflow: hidden;
+    color: var(--ink);
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .track.is-active .track__name {
+    color: var(--accent);
+  }
+
+  .track__sub {
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 11.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .track__badge {
+    flex: none;
+    padding: 1px 9px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    color: var(--muted);
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+  }
+
+  .track__play {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--panel-soft);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease),
+      transform 0.2s var(--ease);
+  }
+
+  .track__play:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--grad-soft);
+    color: var(--ink);
+    transform: scale(1.05);
+  }
+
+  .track__play:disabled {
+    opacity: 0.36;
+    cursor: not-allowed;
+  }
+
+  .track__play svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .track__icon-pause {
+    display: none;
+  }
+
+  .track.is-playing .track__icon-play {
+    display: none;
+  }
+
+  .track.is-playing .track__icon-pause {
+    display: block;
+  }
+
+  .tracks__note {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  @media (max-width: 560px) {
+    .track__art {
+      display: none;
+    }
+
+    .track__badge {
+      display: none;
+    }
+
+    .tracks__head-extra {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+</style>

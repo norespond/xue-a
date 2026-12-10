@@ -1,0 +1,21 @@
+{
+  "name": "xuehua-astro",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "start": "node ./dist/server/entry.mjs",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/node": "^9.5.0",
+    "astro": "^5.7.0",
+    "pixi-live2d-display": "^0.4.0",
+    "pixi.js": "^6.5.2"
+  }
+}

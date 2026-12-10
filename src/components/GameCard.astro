@@ -1,0 +1,188 @@
+---
+import type { GameCard } from '../lib/game-data';
+
+type Props = {
+  game: GameCard;
+};
+
+const { game } = Astro.props;
+const summary = game.summary.replace(/\s*\n+\s*/g, ' ').trim();
+---
+
+<a class="card" href={`/game/${game.id}/`}>
+  <span class="card__media">
+    {
+      game.cover ? (
+        <img src={game.cover} alt={game.title} loading="lazy" decoding="async" />
+      ) : (
+        <span class="card__placeholder">暂无封面</span>
+      )
+    }
+    <span class="card__id">{game.id}</span>
+    {game.kind === 'collection' && <span class="card__kind">PERSONAL</span>}
+  </span>
+
+  <span class="card__body">
+    <span class="card__title">{game.title}</span>
+    <span class="card__summary">{summary || '这个收藏还没有写下简介。'}</span>
+    <span class="card__meta">
+      <span>{game.imageCount} 张 CG</span>
+      <span class="card__dot" aria-hidden="true">·</span>
+      <span>{game.trackCount} 首音乐</span>
+    </span>
+  </span>
+</a>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  }
+
+  .card:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow);
+    transform: translateY(-4px);
+  }
+
+  .card__media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(160deg, rgba(143, 166, 255, 0.16), rgba(201, 168, 255, 0.08));
+  }
+
+  .card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease), filter 0.4s var(--ease);
+  }
+
+  .card:hover .card__media img {
+    transform: scale(1.05);
+    filter: saturate(1.06) brightness(1.03);
+  }
+
+  .card__media::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 46%;
+    background: linear-gradient(180deg, transparent, rgba(6, 8, 16, 0.72));
+    pointer-events: none;
+  }
+
+  :global(html[data-theme='light']) .card__media::after {
+    background: linear-gradient(180deg, transparent, rgba(12, 16, 32, 0.55));
+  }
+
+  .card__placeholder {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+
+  .card__media.is-broken img {
+    display: none;
+  }
+
+  .card__media.is-broken::before {
+    content: '封面不可用';
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    z-index: 1;
+  }
+
+  .card__id {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    background: rgba(8, 10, 18, 0.6);
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .card__kind {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--grad);
+    color: #10121f;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .card__body {
+    display: grid;
+    gap: 6px;
+    padding: 14px 15px 15px;
+  }
+
+  .card__title {
+    overflow: hidden;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .card__summary {
+    display: -webkit-box;
+    overflow: hidden;
+    min-height: 2.9em;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .card__meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card__dot {
+    opacity: 0.6;
+  }
+
+  .card:hover .card__meta {
+    color: var(--accent);
+  }
+</style>

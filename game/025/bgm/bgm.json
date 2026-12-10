@@ -1,0 +1,73 @@
+{
+  "albums": [
+    {
+      "directory": "CDImage (split) (cover)",
+      "cover": "https://norespond.github.io/picx-images-hosting/cover/しろ-0.9ddqvws0ob.jpg"
+    },
+    {
+      "directory": "cue1 (cover)",
+      "cover": "https://norespond.github.io/picx-images-hosting/cover/しろ-1.5molao3ao2.jpg"
+    },
+    {
+      "directory": "cue2 (cover)",
+      "cover": "https://norespond.github.io/picx-images-hosting/cover/しろ-2.58i5jsv61h.jpg"
+    }
+  ],
+  "tracks": [
+    {
+      "name": "01. Sugary Bitter sweet",
+      "src": "https://www.xuehua-media.cc.cd/01.%20Sugary%20Bitter%20sweet.mp3",
+      "cover": "https://norespond.github.io/picx-images-hosting/cover/しろ-0.9ddqvws0ob.jpg"
+    },
+    {
+      "name": "02. 聖夜のスペシャルシューティングスター",
+      "src": "https://www.xuehua-media.cc.cd/02.%20%E8%81%96%E5%A4%9C%E3%81%AE%E3%82%B9%E3%83%9A%E3%82%B7%E3%83%A3%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%82%B9%E3%82%BF%E3%83%BC.mp3",
+      "cover": "https://norespond.github.io/picx-images-hosting/cover/しろ-0.9ddqvws0ob.jpg"
+    },
+    {
+      "name": "03. Another Christmas",
+      "src": "https://www.xuehua-media.cc.cd/03.%20Another%20Christmas.mp3",
+      "cover": "https://norespond.github.io/picx-images-hosting/cover/しろ-0.9ddqvws0ob.jpg"
+    },
+    {
+      "name": "04. タカラモノ",
+      "src": "https://www.xuehua-media.cc.cd/04.%20%E3%82%BF%E3%82%AB%E3%83%A9%E3%83%A2%E3%83%8E.mp3",
+      "cover": "https://norespond.github.io/picx-images-hosting/cover/しろ-0.9ddqvws0ob.jpg"
+    },
+    {
+      "name": "01. Winter Bells♪ (Full ver.)",
+      "src": "https://www.xuehua-media.cc.cd/01.%20Winter%20Bells%E2%99%AA%20%28Full%20ver.%29.mp3",
+      "cover": "https://norespond.github.io/picx-images-hosting/cover/しろ-1.5molao3ao2.jpg"
+    },
+    {
+      "name": "21. Holy Triangle",
+      "src": "https://www.xuehua-media.cc.cd/21.%20Holy%20Triangle.mp3",
+      "cover": "https://norespond.github.io/picx-images-hosting/cover/しろ-1.5molao3ao2.jpg"
+    },
+    {
+      "name": "06. Twinkle Holy Night",
+      "src": "https://www.xuehua-media.cc.cd/06.%20Twinkle%20Holy%20Night.mp3",
+      "cover": "https://norespond.github.io/picx-images-hosting/cover/しろ-2.58i5jsv61h.jpg"
+    },
+    {
+      "name": "16. 緋色の使者",
+      "src": "https://www.xuehua-media.cc.cd/16.%20%E7%B7%8B%E8%89%B2%E3%81%AE%E4%BD%BF%E8%80%85.mp3",
+      "cover": "https://norespond.github.io/picx-images-hosting/cover/しろ-2.58i5jsv61h.jpg"
+    },
+    {
+      "name": "20. Precious Night",
+      "src": "https://www.xuehua-media.cc.cd/20.%20Precious%20Night.mp3",
+      "cover": "https://norespond.github.io/picx-images-hosting/cover/しろ-2.58i5jsv61h.jpg"
+    },
+    {
+      "name": "21. Starry Fairy Tale",
+      "src": "https://www.xuehua-media.cc.cd/21.%20Starry%20Fairy%20Tale.mp3",
+      "cover": "https://norespond.github.io/picx-images-hosting/cover/しろ-2.58i5jsv61h.jpg"
+    },
+    {
+      "name": "23. Winter Bells♪ 合唱バージョン",
+      "src": "https://www.xuehua-media.cc.cd/23.%20Winter%20Bells%E2%99%AA%20%E5%90%88%E5%94%B1%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3.mp3",
+      "cover": "https://norespond.github.io/picx-images-hosting/cover/しろ-2.58i5jsv61h.jpg"
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+---
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import TrackList from '../../components/TrackList.astro';
+import { getGame } from '../../lib/game-data';
+
+export const prerender = false;
+
+const { id } = Astro.params;
+const game = id ? await getGame(id) : null;
+
+if (!game) {
+  Astro.response.status = 404;
+  return Astro.rewrite('/404');
+}
+
+const isCollection = game.kind === 'collection';
+const paragraphs = game.summary
+  .split(/\r?\n+/)
+  .map((paragraph) => paragraph.trim())
+  .filter(Boolean);
+const playableTracks = game.tracks.filter((track) => track.available).length;
+---
+
+<Base
+  title={`${game.title} · 雪华的小廟`}
+  description={paragraphs[0]?.slice(0, 120) || `${game.title} 的 CG 与音乐收藏。`}
+>
+  <article class="detail">
+    {
+      game.cover && (
+        <div class="detail__backdrop" aria-hidden="true">
+          <img src={game.cover} alt="" />
+        </div>
+      )
+    }
+
+    <div class="container">
+      <nav class="detail__crumbs" aria-label="面包屑">
+        <a href="/">← 返回收藏</a>
+        <span aria-hidden="true">/</span>
+        <span class="detail__crumb-current">{isCollection ? '个人收藏' : '游戏收藏'}</span>
+      </nav>
+
+      <header class="detail__head">
+        <div class="detail__cover">
+          {game.cover ? <img src={game.cover} alt={game.title} /> : <span class="detail__cover-empty">NO COVER</span>}
+        </div>
+
+        <div class="detail__intro">
+          <p class="eyebrow">{isCollection ? 'PERSONAL COLLECTION' : 'GAME COLLECTION'} / {game.id}</p>
+          <h1 class="detail__title">{game.title}</h1>
+
+          <div class="detail__summary" data-summary data-collapsed="true">
+            {
+              paragraphs.length > 0 ? (
+                paragraphs.map((paragraph) => <p>{paragraph}</p>)
+              ) : (
+                <p class="detail__summary-empty">这个收藏还没有写下简介。</p>
+              )
+            }
+          </div>
+          {paragraphs.length > 2 && (
+            <button class="detail__more" type="button" data-summary-toggle hidden>
+              展开简介
+            </button>
+          )}
+
+          <ul class="detail__stats">
+            <li>
+              <strong>{game.images.length}</strong>
+              <span>张 CG</span>
+            </li>
+            <li>
+              <strong>{game.tracks.length}</strong>
+              <span>首曲目</span>
+            </li>
+            <li>
+              <strong>{playableTracks}</strong>
+              <span>首可播放</span>
+            </li>
+          </ul>
+        </div>
+      </header>
+
+      <Gallery images={game.images} />
+      <TrackList game={game} />
+    </div>
+  </article>
+</Base>
+
+<script>
+  import '../../scripts/gallery';
+
+  const initSummaries = () => {
+    document.querySelectorAll<HTMLElement>('[data-summary]').forEach((box) => {
+      if (box.dataset.bound === '1') return;
+      box.dataset.bound = '1';
+
+      const button = box.parentElement?.querySelector<HTMLButtonElement>('[data-summary-toggle]');
+      if (!button) return;
+
+      if (box.scrollHeight <= box.clientHeight + 12) {
+        box.dataset.collapsed = 'false';
+        button.hidden = true;
+        return;
+      }
+
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        const collapsed = box.dataset.collapsed === 'true';
+        box.dataset.collapsed = String(!collapsed);
+        button.textContent = collapsed ? '收起简介' : '展开简介';
+      });
+    });
+  };
+
+  document.addEventListener('astro:page-load', initSummaries);
+  initSummaries();
+</script>
+
+<style>
+  .detail {
+    position: relative;
+    padding-top: clamp(18px, 3vw, 30px);
+  }
+
+  .detail__backdrop {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: min(56vh, 520px);
+    overflow: hidden;
+    opacity: 0.32;
+    -webkit-mask-image: linear-gradient(180deg, #000 18%, transparent 92%);
+    mask-image: linear-gradient(180deg, #000 18%, transparent 92%);
+  }
+
+  .detail__backdrop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    filter: blur(46px) saturate(1.2);
+    transform: scale(1.18);
+  }
+
+  .detail__crumbs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .detail__crumbs a {
+    transition: color 0.2s var(--ease);
+  }
+
+  .detail__crumbs a:hover {
+    color: var(--accent);
+  }
+
+  .detail__crumb-current {
+    color: var(--ink-soft);
+  }
+
+  .detail__head {
+    display: grid;
+    grid-template-columns: minmax(0, 208px) minmax(0, 1fr);
+    gap: clamp(20px, 3.4vw, 42px);
+    align-items: start;
+    margin-top: clamp(18px, 2.6vw, 28px);
+    padding-bottom: clamp(20px, 3vw, 34px);
+  }
+
+  .detail__cover {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--grad-soft);
+    box-shadow: var(--shadow);
+  }
+
+  .detail__cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .detail__cover.is-broken img {
+    display: none;
+  }
+
+  .detail__cover-empty {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+  }
+
+  .detail__intro {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    min-width: 0;
+  }
+
+  .detail__title {
+    font-size: clamp(28px, 4.2vw, 46px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.18;
+  }
+
+  .detail__summary {
+    display: grid;
+    gap: 8px;
+    max-width: 62ch;
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    line-height: 1.85;
+    white-space: pre-line;
+  }
+
+  .detail__summary[data-collapsed='true'] {
+    overflow: hidden;
+    max-height: 11.5em;
+    -webkit-mask-image: linear-gradient(180deg, #000 68%, transparent);
+    mask-image: linear-gradient(180deg, #000 68%, transparent);
+  }
+
+  .detail__summary[data-collapsed='false'] {
+    max-height: none;
+  }
+
+  .detail__more {
+    justify-self: start;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font-size: 12px;
+    cursor: pointer;
+    transition: opacity 0.2s var(--ease);
+  }
+
+  .detail__more:hover {
+    opacity: 0.8;
+  }
+
+  .detail__summary-empty {
+    color: var(--muted);
+  }
+
+  .detail__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .detail__stats li {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--panel-soft);
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+
+  .detail__stats strong {
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 720px) {
+    .detail__head {
+      grid-template-columns: minmax(0, 148px) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .detail__summary {
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .detail__head {
+      grid-template-columns: 1fr;
+    }
+
+    .detail__cover {
+      width: min(62%, 210px);
+    }
+  }
+</style>

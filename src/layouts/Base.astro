@@ -1,0 +1,84 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Player from '../components/Player.astro';
+import Live2D from '../components/Live2D.astro';
+import { features } from '../config';
+import '../styles/global.css';
+
+type Props = {
+  title?: string;
+  description?: string;
+};
+
+const {
+  title = '雪华的小廟',
+  description = '雪华的小廟 · 个人 GalGame 收藏，收录喜欢的作品、CG 与音乐。',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href;
+const cover = new URL('/images/og.jpg', Astro.url.origin).href;
+const live2d = features.live2d;
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#080a12" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon/favicon-96x96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/favicon/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="雪华的小廟" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={cover} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <ClientRouter />
+
+    <script is:inline>
+      // 在首屏绘制前恢复主题，避免深浅色闪烁
+      (function () {
+        try {
+          var theme = localStorage.getItem('xuehua-theme');
+          if (theme === 'light' || theme === 'dark') {
+            document.documentElement.dataset.theme = theme;
+          }
+        } catch (error) {
+          /* 忽略存储失败 */
+        }
+      })();
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <Header />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer />
+    <Player />
+    {live2d && <Live2D />}
+
+    <canvas class="snow-canvas" data-snow data-enabled="false" aria-hidden="true" transition:persist="ga-snow"></canvas>
+
+    <script>
+      import '../scripts/effects';
+      import '../scripts/player';
+    </script>
+  </body>
+</html>

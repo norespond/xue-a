@@ -1,0 +1,304 @@
+---
+import Base from '../layouts/Base.astro';
+import GameCard from '../components/GameCard.astro';
+import { listGames } from '../lib/game-data';
+
+export const prerender = false;
+
+const games = await listGames();
+const totals = games.reduce(
+  (acc, game) => ({ images: acc.images + game.imageCount, tracks: acc.tracks + game.trackCount }),
+  { images: 0, tracks: 0 },
+);
+---
+
+<Base title="雪华的小廟 · 收藏" description={`雪华的小廟，收录 ${games.length} 个 GalGame 收藏、${totals.images} 张 CG 与 ${totals.tracks} 首音乐。`}>
+  <script is:inline>
+    // 只预加载当前主题的横幅，避免同时下载两张 200KB 背景
+    (function () {
+      var theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+      var link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'image';
+      link.href = theme === 'light' ? '/images/banner-day.webp' : '/images/banner-night.webp';
+      document.head.appendChild(link);
+    })();
+  </script>
+
+  <section class="hero">
+    <div class="hero__image" aria-hidden="true"></div>
+    <div class="hero__veil"></div>
+
+    <div class="hero__content container">
+      <p class="hero__eyebrow">A PERSONAL GALGAME ARCHIVE</p>
+      <h1 class="hero__title">雪华的小廟</h1>
+      <p class="hero__lead">把喜欢的故事、CG 与旋律，安静地收在这里。</p>
+
+      <ul class="hero__stats">
+        <li>
+          <strong>{games.length}</strong>
+          <span>个收藏</span>
+        </li>
+        <li>
+          <strong>{totals.images}</strong>
+          <span>张 CG</span>
+        </li>
+        <li>
+          <strong>{totals.tracks}</strong>
+          <span>首音乐</span>
+        </li>
+      </ul>
+
+      <a class="hero__cta" href="#collections">
+        浏览收藏
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0 6-6m-6 6-6-6" /></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="collection container" id="collections">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">COLLECTIONS</p>
+        <h2>收藏目录</h2>
+      </div>
+      <p class="section-count">{games.length} 个条目</p>
+    </div>
+
+    {
+      games.length > 0 ? (
+        <div class="collection__grid">
+          {games.map((game) => (
+            <GameCard game={game} />
+          ))}
+        </div>
+      ) : (
+        <p class="empty">
+          没有读到任何收藏数据。请确认 <code>GAME_DATA_DIR</code> 指向包含 <code>game.json</code> 的收藏目录。
+        </p>
+      )
+    }
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: clamp(400px, 54vh, 560px);
+    padding: clamp(48px, 6vw, 74px) 0 clamp(44px, 5.5vw, 66px);
+    overflow: hidden;
+    isolation: isolate;
+    --hero-image: url('/images/banner-night.webp');
+    --hero-ink: #f4f7ff;
+    --hero-ink-soft: rgba(233, 237, 250, 0.78);
+    --hero-eyebrow: rgba(214, 222, 255, 0.82);
+    --hero-title: linear-gradient(120deg, #ffffff, #dfe4ff 40%, #cdb8ff 78%, #ffc7dc);
+    --hero-title-shadow: 0 12px 40px rgba(6, 9, 22, 0.45);
+    --hero-pill-bg: rgba(12, 16, 30, 0.42);
+    --hero-pill-border: rgba(255, 255, 255, 0.16);
+    --hero-pill-ink: rgba(226, 232, 250, 0.72);
+    --hero-cta-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(226, 232, 255, 0.9));
+    --hero-cta-ink: #151828;
+    --hero-cta-shadow: 0 16px 34px rgba(6, 9, 22, 0.4);
+    --hero-glow: rgba(7, 9, 17, 0.62);
+  }
+
+  :global(html[data-theme='light']) .hero {
+    --hero-image: url('/images/banner-day.webp');
+    --hero-ink: #161c31;
+    --hero-ink-soft: rgba(28, 36, 64, 0.85);
+    --hero-eyebrow: rgba(30, 42, 80, 0.72);
+    --hero-title: linear-gradient(120deg, #1b2440, #3b4a7d 42%, #6b4f95 76%, #a94673);
+    --hero-title-shadow: none;
+    --hero-pill-bg: rgba(255, 255, 255, 0.62);
+    --hero-pill-border: rgba(24, 32, 60, 0.14);
+    --hero-pill-ink: rgba(42, 50, 80, 0.72);
+    --hero-cta-bg: linear-gradient(135deg, #2c3557, #4d5985);
+    --hero-cta-ink: #ffffff;
+    --hero-cta-shadow: 0 16px 34px rgba(20, 26, 50, 0.26);
+    --hero-glow: rgba(255, 255, 255, 0.72);
+  }
+
+  .hero__image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image: var(--hero-image);
+    background-position: center 24%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: saturate(1.06);
+    animation: hero-zoom 26s var(--ease) both;
+  }
+
+  :global(html[data-theme='light']) .hero__image {
+    background-position: center 18%;
+  }
+
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1.06);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  .hero__veil {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(8, 10, 18, 0.62) 0%, rgba(8, 10, 18, 0.22) 42%, rgba(8, 10, 18, 0.68) 78%, var(--bg) 100%),
+      radial-gradient(68% 62% at 50% 42%, transparent, rgba(6, 8, 16, 0.5));
+  }
+
+  :global(html[data-theme='light']) .hero__veil {
+    background:
+      linear-gradient(180deg, rgba(238, 241, 249, 0.66) 0%, rgba(238, 241, 249, 0.14) 40%, rgba(238, 241, 249, 0.62) 76%, var(--bg) 100%),
+      radial-gradient(78% 66% at 42% 40%, transparent, rgba(238, 241, 249, 0.5));
+  }
+
+  .hero__content {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    color: var(--hero-ink);
+  }
+
+  /* 文字底部的柔光，避免压在插画细节上难以辨认 */
+  .hero__content::before {
+    content: '';
+    position: absolute;
+    inset: -10% -16%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(58% 60% at 50% 46%, var(--hero-glow), transparent 72%);
+    filter: blur(4px);
+  }
+
+  .hero__eyebrow {
+    margin-bottom: 14px;
+    color: var(--hero-eyebrow);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.34em;
+  }
+
+  .hero__title {
+    font-size: clamp(38px, 7vw, 72px);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    background-image: var(--hero-title);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: var(--hero-title-shadow);
+  }
+
+  .hero__lead {
+    max-width: 34em;
+    margin-top: 16px;
+    color: var(--hero-ink-soft);
+    font-size: clamp(13.5px, 1.3vw, 15px);
+    letter-spacing: 0.04em;
+  }
+
+  .hero__stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(10px, 2vw, 18px);
+    margin-top: clamp(24px, 3vw, 34px);
+  }
+
+  .hero__stats li {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 8px 18px;
+    border: 1px solid var(--hero-pill-border);
+    border-radius: var(--radius-pill);
+    background: var(--hero-pill-bg);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .hero__stats strong {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero__stats span {
+    color: var(--hero-pill-ink);
+    font-size: 11.5px;
+  }
+
+  .hero__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: clamp(26px, 3.4vw, 38px);
+    padding: 11px 24px;
+    border-radius: var(--radius-pill);
+    background: var(--hero-cta-bg);
+    color: var(--hero-cta-ink);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--hero-cta-shadow);
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  .hero__cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 40px rgba(6, 9, 22, 0.5);
+  }
+
+  .hero__cta svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .collection {
+    margin-top: clamp(28px, 4vw, 46px);
+  }
+
+  .collection__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+    gap: clamp(14px, 1.7vw, 22px);
+  }
+
+  .empty code {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--panel-soft);
+    font-size: 12px;
+  }
+
+  @media (max-width: 520px) {
+    .hero {
+      min-height: 400px;
+    }
+
+    .hero__stats li {
+      padding: 6px 14px;
+    }
+
+    .collection__grid {
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+  }
+</style>

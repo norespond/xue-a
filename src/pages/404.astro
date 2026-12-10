@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="页面不存在 · 雪华的小廟">
+  <section class="notfound container">
+    <p class="notfound__code">404</p>
+    <h1 class="notfound__title">这里没有收藏</h1>
+    <p class="notfound__lead">你要找的收藏可能还没有归档，或者链接已经失效。</p>
+    <a class="btn btn--primary" href="/">回到收藏目录</a>
+  </section>
+</Base>
+
+<style>
+  .notfound {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: clamp(80px, 14vh, 160px) 0 clamp(60px, 10vh, 120px);
+    text-align: center;
+  }
+
+  .notfound__code {
+    font-size: clamp(72px, 18vw, 160px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0.9;
+  }
+
+  .notfound__title {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .notfound__lead {
+    max-width: 32em;
+    margin-bottom: 14px;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+</style>

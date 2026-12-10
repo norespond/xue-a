@@ -1,0 +1,252 @@
+---
+type Props = {
+  images: string[];
+  title?: string;
+};
+
+const { images, title = 'CG 图集' } = Astro.props;
+---
+
+{
+  images.length > 0 && (
+    <section class="gallery">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">GALLERY</p>
+          <h2>{title}</h2>
+        </div>
+        <p class="section-count">{images.length} 张</p>
+      </div>
+
+      <div class="gallery__grid">
+        {images.map((src, index) => (
+          <button
+            class="gallery__item"
+            type="button"
+            data-gallery-item
+            data-src={src}
+            aria-label={`查看第 ${index + 1} 张图片`}
+          >
+            <img src={src} alt={`${title} ${index + 1}`} loading="lazy" decoding="async" />
+            <span class="gallery__num">{String(index + 1).padStart(2, '0')}</span>
+          </button>
+        ))}
+      </div>
+
+      <dialog class="lightbox" data-lightbox aria-label="图片预览">
+        <div class="lightbox__bar">
+          <span class="lightbox__counter" data-lightbox-counter>
+            1 / {images.length}
+          </span>
+          <button class="lightbox__close" type="button" data-lightbox-close aria-label="关闭预览">
+            ✕
+          </button>
+        </div>
+        <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="上一张">
+          ‹
+        </button>
+        <img class="lightbox__image" data-lightbox-image alt="" />
+        <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="下一张">
+          ›
+        </button>
+      </dialog>
+    </section>
+  )
+}
+
+<style>
+  .gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: clamp(10px, 1.4vw, 16px);
+  }
+
+  .gallery__item {
+    position: relative;
+    display: block;
+    padding: 0;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--panel-soft);
+    cursor: zoom-in;
+    transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  .gallery__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease), filter 0.35s var(--ease);
+  }
+
+  .gallery__item:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .gallery__item:hover img {
+    transform: scale(1.06);
+    filter: saturate(1.08);
+  }
+
+  .gallery__num {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    padding: 1px 8px;
+    border-radius: var(--radius-pill);
+    background: rgba(8, 10, 18, 0.62);
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .gallery__item.is-broken {
+    cursor: default;
+    background: var(--panel-soft);
+  }
+
+  .gallery__item.is-broken img {
+    visibility: hidden;
+  }
+
+  .gallery__item.is-broken::after {
+    content: '图片不可用';
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+  }
+
+  /* ---------------- 灯箱 ---------------- */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(1180px, 94vw);
+    height: max-content;
+    max-width: none;
+    max-height: 94vh;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: rgba(8, 10, 18, 0.9);
+    box-shadow: var(--shadow);
+    color: #f2f5ff;
+    overflow: hidden;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(4, 6, 14, 0.82);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .lightbox__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .lightbox__counter {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.7);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lightbox__close {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+
+  .lightbox__close:hover {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+  }
+
+  .lightbox__image {
+    display: block;
+    width: 100%;
+    max-height: calc(94vh - 52px);
+    object-fit: contain;
+    background: rgba(0, 0, 0, 0.35);
+  }
+
+  .lightbox__nav {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0 0 4px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    background: rgba(10, 13, 24, 0.6);
+    color: #fff;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    transform: translateY(-50%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+
+  .lightbox__nav:hover {
+    background: rgba(143, 166, 255, 0.35);
+  }
+
+  .lightbox__nav--prev {
+    left: 14px;
+  }
+
+  .lightbox__nav--next {
+    right: 14px;
+  }
+
+  :global(html.is-locked) {
+    overflow: hidden;
+  }
+
+  @media (max-width: 640px) {
+    .gallery__grid {
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+
+    .lightbox__nav {
+      width: 38px;
+      height: 38px;
+      font-size: 22px;
+    }
+
+    .lightbox__nav--prev {
+      left: 8px;
+    }
+
+    .lightbox__nav--next {
+      right: 8px;
+    }
+  }
+</style>
