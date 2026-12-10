@@ -38,7 +38,6 @@ const payload = {
       {lead && <p class="tracks__lead">{lead}</p>}
     </div>
     <div class="tracks__head-extra">
-      <p class="section-count">{playable} / {game.tracks.length} 首可播放</p>
       {
         playable > 0 && (
           <button class="btn btn--primary" type="button" data-play-all>
@@ -114,8 +113,8 @@ const payload = {
   {
     (pending > 0 || missing > 0) && (
       <p class="tracks__note">
-        {pending > 0 && `${pending} 首曲目还在等待音频地址。`}
-        {missing > 0 && `${missing} 首曲目的本地音频文件不存在。`}
+        {pending > 0 && '有曲目还在等待音频地址。'}
+        {missing > 0 && '有曲目的本地音频文件不存在。'}
       </p>
     )
   }

@@ -8,10 +8,7 @@ export const prerender = false;
 const game = await getGame('000');
 ---
 
-<Base
-  title="音乐收藏 · 雪华的小廟"
-  description={`雪华的小廟音乐收藏，共 ${game?.tracks.length ?? 0} 首曲目。`}
->
+<Base title="音乐收藏 · 雪华的小廟" description="雪华的小廟音乐收藏，收录没有归入具体游戏的曲目。">
   <section class="music-page container">
     <nav class="page-crumbs" aria-label="面包屑">
       <a href="/">← 返回首页</a>
@@ -21,7 +18,7 @@ const game = await getGame('000');
 
     {
       game ? (
-        <TrackList game={game} headingLevel="h1" lead="个人收藏（000）中归档的曲目。" />
+        <TrackList game={game} headingLevel="h1" lead="没有归入具体游戏的曲目。" />
       ) : (
         <>
           <h1 class="sr-only">音乐收藏</h1>

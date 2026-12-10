@@ -365,7 +365,7 @@ class Player {
 
     if (source) {
       source.textContent =
-        track?.source || (this.playlist ? `${this.playlist.title} · ${this.playlist.tracks.length} 首曲目` : '从收藏页选择一首曲目');
+        track?.source || (this.playlist ? this.playlist.title : '从收藏页选择一首曲目');
     }
 
     this.renderProgress();

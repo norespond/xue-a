@@ -49,8 +49,6 @@ export type GameCard = {
   title: string;
   summary: string;
   cover: string;
-  imageCount: number;
-  trackCount: number;
 };
 
 export type GameDetail = GameCard & {
@@ -214,19 +212,12 @@ export async function listGames(): Promise<GameCard[]> {
         const game = await readJson<RawGame>(path.join(gameRoot, id, 'game.json'));
         if (!game || typeof game !== 'object' || Array.isArray(game)) return null;
 
-        const [cg, bgm] = await Promise.all([
-          readJson<{ images?: unknown[] }>(path.join(gameRoot, id, 'cg', 'cg.json')),
-          readJson<RawBgm>(path.join(gameRoot, id, 'bgm', 'bgm.json')),
-        ]);
-
         return {
           id,
           kind: text(game.kind) || 'game',
           title: text(game.title) || `收藏 ${id}`,
           summary: typeof game.summary === 'string' ? game.summary.trim() : '',
           cover: mediaUrl(id, text(game.cover)),
-          imageCount: Array.isArray(cg?.images) ? cg.images.filter((image) => text(image)).length : 0,
-          trackCount: Array.isArray(bgm?.tracks) ? bgm.tracks.filter((track) => track && typeof track === 'object').length : 0,
         };
       }),
   );
@@ -267,8 +258,6 @@ export async function getGame(id: string): Promise<GameDetail | null> {
     title: text(game.title) || `收藏 ${id}`,
     summary: typeof game.summary === 'string' ? game.summary.trim() : '',
     cover: mediaUrl(id, coverRaw),
-    imageCount: images.length,
-    trackCount: tracks.length,
     images,
     tracks,
   };

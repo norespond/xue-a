@@ -1,13 +1,13 @@
 # 雪华的小廟（Astro 版）
 
-个人 GalGame 收藏站。Astro 5 + TypeScript + Node standalone 服务端渲染，数据直接读取现有的 `game` 目录（`game.json` / `cg/cg.json` / `bgm/bgm.json`），不需要 WordPress、数据库或静态生成。
+私人收藏站，收藏内容以 GalGame 为主，也收录其他来源的 CG 与音乐，因此大部分条目按游戏分类。Astro 5 + TypeScript + Node standalone 服务端渲染，数据直接读取现有的 `game` 目录（`game.json` / `cg/cg.json` / `bgm/bgm.json`），不需要 WordPress、数据库或静态生成。
 
 ## 功能
 
-- **首页**：介绍页，Banner 首屏（深浅色主题各一张背景图）、收藏统计（收藏数 / CG 数 / 曲目数，不含 `000`）与站点简介，并提供进入收藏目录、图集、音乐收藏的入口。
+- **首页**：介绍页，Banner 首屏（深浅色主题各一张背景图）、站点简介，并提供进入收藏目录、图集、音乐收藏的入口。全站不显示数量统计。
 - **收藏目录**（`/collections/`）：全部收藏卡片（不含 `000`），按编号倒序。
-- **图集**（`/gallery/`）：展示 `000` 中归档的 CG，支持灯箱预览。
-- **音乐收藏**（`/music/`）：展示 `000` 中归档的曲目，可配合全局播放器连续收听。
+- **图集**（`/gallery/`）：展示 `000` 中未归入具体游戏的 CG，支持灯箱预览。
+- **音乐收藏**（`/music/`）：展示 `000` 中未归入具体游戏的曲目，可配合全局播放器连续收听。
 - **收藏详情**：封面与简介（长简介可展开）、CG 图集（灯箱，支持方向键、左右滑动、预加载相邻图）、音乐列表（专辑封面、曲目来源、缺失/待补充标注、播放全部）。
 - **全局音乐播放器**：固定在右下角，切换页面时**不中断播放**（View Transitions + `transition:persist`），进度、音量面板状态与当前曲目存入 `localStorage`，刷新后可从上次位置继续。
 - **Live2D 看板**：暂时下线（`src/config.ts` 中 `features.live2d = false`）。代码与模型保留在 `src/components/Live2D.astro`、`src/scripts/live2d.ts`、`public/live2d`，重做时把开关改为 `true` 并重新构建即可。

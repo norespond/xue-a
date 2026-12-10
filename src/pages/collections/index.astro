@@ -6,16 +6,9 @@ import { listGames } from '../../lib/game-data';
 export const prerender = false;
 
 const games = await listGames();
-const totals = games.reduce(
-  (acc, game) => ({ images: acc.images + game.imageCount, tracks: acc.tracks + game.trackCount }),
-  { images: 0, tracks: 0 },
-);
 ---
 
-<Base
-  title="收藏目录 · 雪华的小廟"
-  description={`雪华的小廟收藏目录，共 ${games.length} 个收藏、${totals.images} 张 CG 与 ${totals.tracks} 首音乐。`}
->
+<Base title="收藏目录 · 雪华的小廟" description="雪华的小廟收藏目录，大部分条目按游戏分类，也收录其他来源的作品。">
   <section class="page-head container">
     <nav class="page-head__crumbs" aria-label="面包屑">
       <a href="/">← 返回首页</a>
@@ -25,22 +18,9 @@ const totals = games.reduce(
 
     <p class="eyebrow">COLLECTIONS</p>
     <h1 class="page-head__title">收藏目录</h1>
-    <p class="page-head__lead">所有归档的作品与个人收藏，按条目编号排列。</p>
-
-    <ul class="page-head__stats">
-      <li>
-        <strong>{games.length}</strong>
-        <span>个条目</span>
-      </li>
-      <li>
-        <strong>{totals.images}</strong>
-        <span>张 CG</span>
-      </li>
-      <li>
-        <strong>{totals.tracks}</strong>
-        <span>首音乐</span>
-      </li>
-    </ul>
+    <p class="page-head__lead">
+      归档的收藏按条目编号排列，大部分是游戏，也有少量其他来源的合集。
+    </p>
   </section>
 
   <section class="collection container">
@@ -95,32 +75,6 @@ const totals = games.reduce(
     margin-top: 10px;
     color: var(--ink-soft);
     font-size: 14px;
-  }
-
-  .page-head__stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 18px;
-  }
-
-  .page-head__stats li {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    padding: 6px 14px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
-    background: var(--panel-soft);
-    color: var(--muted);
-    font-size: 11.5px;
-  }
-
-  .page-head__stats strong {
-    color: var(--ink);
-    font-size: 14px;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
   }
 
   .collection {

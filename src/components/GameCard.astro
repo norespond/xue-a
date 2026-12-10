@@ -25,11 +25,6 @@ const summary = game.summary.replace(/\s*\n+\s*/g, ' ').trim();
   <span class="card__body">
     <span class="card__title">{game.title}</span>
     <span class="card__summary">{summary || '这个收藏还没有写下简介。'}</span>
-    <span class="card__meta">
-      <span>{game.imageCount} 张 CG</span>
-      <span class="card__dot" aria-hidden="true">·</span>
-      <span>{game.trackCount} 首音乐</span>
-    </span>
   </span>
 </a>
 
@@ -168,21 +163,4 @@ const summary = game.summary.replace(/\s*\n+\s*/g, ' ').trim();
     -webkit-line-clamp: 2;
   }
 
-  .card__meta {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 2px;
-    color: var(--muted);
-    font-size: 11px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .card__dot {
-    opacity: 0.6;
-  }
-
-  .card:hover .card__meta {
-    color: var(--accent);
-  }
 </style>
