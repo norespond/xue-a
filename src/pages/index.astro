@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import GameCard from '../components/GameCard.astro';
 import { listGames } from '../lib/game-data';
 
 export const prerender = false;
@@ -12,7 +11,10 @@ const totals = games.reduce(
 );
 ---
 
-<Base title="雪华的小廟 · 收藏" description={`雪华的小廟，收录 ${games.length} 个 GalGame 收藏、${totals.images} 张 CG 与 ${totals.tracks} 首音乐。`}>
+<Base
+  title="雪华的小廟 · 个人 GalGame 收藏"
+  description={`雪华的小廟，收录 ${games.length} 个 GalGame 收藏、${totals.images} 张 CG 与 ${totals.tracks} 首音乐。`}
+>
   <script is:inline>
     // 只预加载当前主题的横幅，避免同时下载两张 200KB 背景
     (function () {
@@ -32,7 +34,9 @@ const totals = games.reduce(
     <div class="hero__content container">
       <p class="hero__eyebrow">A PERSONAL GALGAME ARCHIVE</p>
       <h1 class="hero__title">雪华的小廟</h1>
-      <p class="hero__lead">把喜欢的故事、CG 与旋律，安静地收在这里。</p>
+      <p class="hero__lead">
+        把喜欢的故事、CG 与旋律，安静地收在这里。这里没有排名，也不追求完整，只记录自己真正喜欢过的作品。
+      </p>
 
       <ul class="hero__stats">
         <li>
@@ -49,35 +53,73 @@ const totals = games.reduce(
         </li>
       </ul>
 
-      <a class="hero__cta" href="#collections">
-        浏览收藏
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0 6-6m-6 6-6-6" /></svg>
-      </a>
+      <div class="hero__actions">
+        <a class="hero__cta" href="/collections/">
+          进入收藏目录
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" /></svg>
+        </a>
+        <a class="hero__cta hero__cta--ghost" href="#about">关于这里</a>
+      </div>
     </div>
   </section>
 
-  <section class="collection container" id="collections">
+  <section class="about container section" id="about">
     <div class="section-head">
       <div>
-        <p class="eyebrow">COLLECTIONS</p>
-        <h2>收藏目录</h2>
+        <p class="eyebrow">ABOUT</p>
+        <h2>关于这里</h2>
       </div>
-      <p class="section-count">{games.length} 个条目</p>
+      <p class="section-count">一个小型个人收藏馆</p>
     </div>
 
-    {
-      games.length > 0 ? (
-        <div class="collection__grid">
-          {games.map((game) => (
-            <GameCard game={game} />
-          ))}
-        </div>
-      ) : (
-        <p class="empty">
-          没有读到任何收藏数据。请确认 <code>GAME_DATA_DIR</code> 指向包含 <code>game.json</code> 的收藏目录。
+    <div class="about__grid">
+      <div class="about__copy">
+        <p>雪华的小廟 是一个非公开的个人 GalGame 收藏站，用来存放喜欢过的作品、CG 与音乐。</p>
+        <p>
+          这里不追新，也不追求完整，只把真正想留下的东西慢慢归档。每个收藏都有独立的封面、简介、图集和曲目，
+          播放器会在页面之间保持播放。
         </p>
-      )
-    }
+      </div>
+
+      <ul class="about__list">
+        <li><span>01</span>按作品归档的收藏目录</li>
+        <li><span>02</span>可放大的 CG 图集</li>
+        <li><span>03</span>跨页不中断的音乐播放器</li>
+        <li><span>04</span>深色 / 浅色主题与飘雪</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="entries container section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">EXPLORE</p>
+        <h2>开始浏览</h2>
+      </div>
+    </div>
+
+    <div class="entry-grid">
+      <a class="entry" href="/collections/">
+        <span class="entry__tag">COLLECTIONS</span>
+        <span class="entry__title">收藏目录</span>
+        <span class="entry__desc">按作品归档的 CG 与音乐，共 {games.length} 个条目。</span>
+        <span class="entry__arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="entry" href="/gallery/">
+        <span class="entry__tag">GALLERY</span>
+        <span class="entry__title">CG 图集</span>
+        <span class="entry__desc">个人收藏中归档的 CG，可放大浏览。</span>
+        <span class="entry__arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a class="entry" href="/music/">
+        <span class="entry__tag">SOUNDTRACK</span>
+        <span class="entry__title">音乐收藏</span>
+        <span class="entry__desc">个人收藏中归档的曲目，配合全局播放器连续收听。</span>
+        <span class="entry__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
   </section>
 </Base>
 
@@ -240,11 +282,18 @@ const totals = games.reduce(
     font-size: 11.5px;
   }
 
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: clamp(26px, 3.4vw, 38px);
+  }
+
   .hero__cta {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    margin-top: clamp(26px, 3.4vw, 38px);
     padding: 11px 24px;
     border-radius: var(--radius-pill);
     background: var(--hero-cta-bg);
@@ -260,6 +309,19 @@ const totals = games.reduce(
     box-shadow: 0 20px 40px rgba(6, 9, 22, 0.5);
   }
 
+  .hero__cta--ghost {
+    border: 1px solid var(--hero-pill-border);
+    background: var(--hero-pill-bg);
+    color: var(--hero-ink-soft);
+    box-shadow: none;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .hero__cta--ghost:hover {
+    box-shadow: var(--hero-cta-shadow);
+  }
+
   .hero__cta svg {
     width: 16px;
     height: 16px;
@@ -270,21 +332,111 @@ const totals = games.reduce(
     stroke-linejoin: round;
   }
 
-  .collection {
-    margin-top: clamp(28px, 4vw, 46px);
+  .about__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: start;
   }
 
-  .collection__grid {
+  .about__copy {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+    gap: 14px;
+    max-width: 62ch;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.95;
+  }
+
+  .about__list {
+    display: grid;
+  }
+
+  .about__list li {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 13px;
+  }
+
+  .about__list li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .about__list span {
+    color: var(--accent);
+    font-size: 10.5px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.14em;
+  }
+
+  .entry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: clamp(14px, 1.7vw, 22px);
   }
 
-  .empty code {
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: var(--panel-soft);
-    font-size: 12px;
+  .entry {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    padding: 22px 22px 24px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  }
+
+  .entry:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow);
+    transform: translateY(-4px);
+  }
+
+  .entry__tag {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+  }
+
+  .entry__title {
+    color: var(--ink);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .entry__desc {
+    max-width: 22em;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+
+  .entry__arrow {
+    position: absolute;
+    right: 20px;
+    bottom: 18px;
+    color: var(--accent);
+    font-size: 18px;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .entry:hover .entry__arrow {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 760px) {
+    .about__grid {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
   }
 
   @media (max-width: 520px) {
@@ -296,9 +448,8 @@ const totals = games.reduce(
       padding: 6px 14px;
     }
 
-    .collection__grid {
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 12px;
+    .entry {
+      padding: 18px 18px 20px;
     }
   }
 </style>

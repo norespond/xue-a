@@ -171,6 +171,13 @@ main {
   line-height: 1.25;
 }
 
+.section-head h1 {
+  font-size: clamp(30px, 4.4vw, 46px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
 .section-count {
   color: var(--muted);
   font-size: 13px;

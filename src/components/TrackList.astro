@@ -3,13 +3,18 @@ import type { GameDetail } from '../lib/game-data';
 
 type Props = {
   game: GameDetail;
+  headingLevel?: 'h1' | 'h2';
+  lead?: string;
 };
 
-const { game } = Astro.props;
+const { game, headingLevel = 'h2', lead } = Astro.props;
+const Heading = headingLevel;
 
 const playable = game.tracks.filter((track) => track.available).length;
 const pending = game.tracks.filter((track) => track.pending).length;
 const missing = game.tracks.length - playable - pending;
+// 普通游戏未写 source/album 时，曲目来源默认显示游戏标题。
+const fallbackSource = game.kind === 'collection' ? '' : game.title;
 
 const payload = {
   gameId: game.id,
@@ -29,7 +34,8 @@ const payload = {
   <div class="section-head">
     <div>
       <p class="eyebrow">SOUNDTRACK</p>
-      <h2>音乐收藏</h2>
+      <Heading>音乐收藏</Heading>
+      {lead && <p class="tracks__lead">{lead}</p>}
     </div>
     <div class="tracks__head-extra">
       <p class="section-count">{playable} / {game.tracks.length} 首可播放</p>
@@ -73,7 +79,12 @@ const payload = {
             <span class="track__text">
               <span class="track__name">{track.name}</span>
               <span class="track__sub">
-                {track.source || (track.pending ? '待补充音频地址' : track.available ? '来源未注明' : '本地音频文件缺失')}
+                {track.source ||
+                  (track.pending
+                    ? '待补充音频地址'
+                    : !track.available
+                      ? '本地音频文件缺失'
+                      : fallbackSource || '来源未注明')}
               </span>
             </span>
 
@@ -111,6 +122,13 @@ const payload = {
 </section>
 
 <style>
+  .tracks__lead {
+    margin-top: 8px;
+    max-width: 48em;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
   .tracks__head-extra {
     display: flex;
     align-items: center;

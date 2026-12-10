@@ -1,6 +1,9 @@
 ---
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isHome = path === '/';
+const isCollections = path === '/collections' || path.startsWith('/game/');
+const isGallery = path === '/gallery';
+const isMusic = path === '/music';
 ---
 
 <header class="site-header">
@@ -11,8 +14,9 @@ const isHome = path === '/';
 
     <nav class="site-nav" aria-label="主导航">
       <a href="/" class:list={[{ 'is-active': isHome }]}>首页</a>
-      <a href="/#collections">收藏</a>
-      <a class="site-nav__more" href="/game/000/">个人收藏</a>
+      <a href="/collections/" class:list={[{ 'is-active': isCollections }]}>收藏</a>
+      <a href="/gallery/" class:list={[{ 'is-active': isGallery }]}>图集</a>
+      <a href="/music/" class:list={[{ 'is-active': isMusic }]}>音乐收藏</a>
     </nav>
 
     <div class="site-tools">
@@ -167,10 +171,6 @@ const isHome = path === '/';
   }
 
   @media (max-width: 760px) {
-    .site-nav__more {
-      display: none;
-    }
-
     .brand img {
       height: 32px;
     }
@@ -181,10 +181,42 @@ const isHome = path === '/';
     }
   }
 
-  @media (max-width: 520px) {
+  /* 小屏改为两行：品牌与工具一行，导航独占一行 */
+  @media (max-width: 680px) {
+    :global(html) {
+      --header-h: 80px;
+    }
+
+    .site-header {
+      height: auto;
+    }
+
+    .site-header__inner {
+      flex-wrap: wrap;
+      height: auto;
+      padding-block: 8px 6px;
+      row-gap: 2px;
+    }
+
     .site-nav {
-      gap: 12px;
+      order: 3;
+      width: 100%;
+      justify-content: space-between;
+      gap: 10px;
       font-size: 13px;
+    }
+
+    .site-nav a {
+      padding: 4px 0;
+    }
+
+    .brand img {
+      height: 30px;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
     }
   }
 </style>

@@ -44,7 +44,7 @@ game/{id}/
 }
 ```
 
-`images` 是 CG 图片 URL 数组。
+`images` 是 CG 图片 URL 数组。当前收藏数据统一使用远程图片地址。
 
 ## `bgm/bgm.json`
 
@@ -54,7 +54,7 @@ game/{id}/
   "tracks": [
     {
       "name": "曲目名称",
-      "src": "https://example.com/track.mp3",
+      "src": "https://www.xuehua-media.cc.cd/%E6%9B%B2%E7%9B%AE.mp3",
       "cover": "https://example.com/track-cover.jpg",
       "source": "作品或专辑名称"
     }
@@ -63,11 +63,14 @@ game/{id}/
 ```
 
 - `tracks`：音乐条目数组；`src` 是音频地址，`name`、`cover` 和 `source` 可选。尚未上传的曲目可暂时将 `src` 设为空字符串。
+- `src`：统一为 `https://www.xuehua-media.cc.cd/` + URL 编码后的文件名，只含文件名，不含目录、查询参数或锚点。
 - `cover`：曲目未单独指定封面时使用的默认封面。
-- `source`：可选的作品、专辑或其他来源说明；也可以用 `album` 表示专辑名。未知来源请省略，页面会标注“来源未注明”，不会猜测归属。
-- URL 使用 `http` 或 `https`。数据按 JSON 保存，不需要为每个媒体文件建立 WordPress 附件。
+- `source`：可选的作品、专辑或其他来源说明，显示优先级高于 `album`。
+- `album`：专辑名；`000` 由生成器按专辑子目录自动写入，其他游戏仅在你手动填写时使用（手写后生成器会保留）。
+- 普通游戏目录（非 `000`）未填写 `source` / `album` 时，曲目下方直接显示该游戏的标题；`000` 未填写时显示“来源未注明”。
+- URL 使用 `https`。数据按 JSON 保存，不需要为每个媒体文件建立 WordPress 附件。
 
-`tracks` 中的 `src` 暂时留空时，该曲目会保留在 JSON 中但不会进入播放列表；页面会提示待补充的曲目数。`albums` 可选，用于将本地专辑目录映射到专辑封面：
+`tracks` 中的 `src` 暂时留空时，该曲目会保留在 JSON 中但不会进入播放列表；页面会提示待补充的曲目数。`albums` 可选，用于将本地专辑目录映射到专辑封面（普通游戏只用于匹配封面，不会写入 `album`）：
 
 ```json
 {
@@ -79,6 +82,8 @@ game/{id}/
   ]
 }
 ```
+
+对于 `000`，把新增音频放进以专辑名命名的子目录即可；生成器会为新增曲目写入 `album`（直接子目录名），并从 `cover.json` 的 `albums` 映射中匹配封面。
 
 `game/000/cover.json` 保存默认封面及专辑目录到封面 URL 的映射；封面 URL 可包含图片文件名后的哈希标识。
 

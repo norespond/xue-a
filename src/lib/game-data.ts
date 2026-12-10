@@ -187,9 +187,6 @@ async function readAlbumCovers(gameId: string, bgm: RawBgm | null, coverFile: Ra
 
 function sortGames(games: GameCard[]): GameCard[] {
   return games.sort((a, b) => {
-    if (a.id === '000') return b.id === '000' ? 0 : -1;
-    if (b.id === '000') return 1;
-
     const left = Number(a.id);
     const right = Number(b.id);
     if (Number.isFinite(left) && Number.isFinite(right) && left !== right) return right - left;
@@ -210,7 +207,8 @@ export async function listGames(): Promise<GameCard[]> {
 
   const games = await Promise.all(
     entries
-      .filter((entry) => entry.isDirectory())
+      // 000 的 CG 与音乐已分别归入「图集」与「音乐收藏」页，不再作为收藏条目列出。
+      .filter((entry) => entry.isDirectory() && entry.name !== '000')
       .map(async (entry): Promise<GameCard | null> => {
         const id = entry.name;
         const game = await readJson<RawGame>(path.join(gameRoot, id, 'game.json'));

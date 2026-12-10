@@ -169,11 +169,16 @@ def build_payload(
             index = indexes_by_name.get(name.casefold())
 
         if index is None:
-            new_track = {"name": name, "src": src}
-            if cover:
-                new_track["cover"] = cover
-            elif game_id == "000":
-                new_track["cover"] = DEFAULT_UNCLASSIFIED_COVER
+            if game_id == "000":
+                new_track = {"name": name}
+                if len(relative.parts) > 1:
+                    new_track["album"] = relative.parts[0]
+                new_track["cover"] = cover or DEFAULT_UNCLASSIFIED_COVER
+                new_track["src"] = src
+            else:
+                new_track = {"name": name, "src": src}
+                if cover:
+                    new_track["cover"] = cover
             tracks.append(new_track)
             added_tracks += 1
         else:

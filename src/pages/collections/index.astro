@@ -1,0 +1,149 @@
+---
+import Base from '../../layouts/Base.astro';
+import GameCard from '../../components/GameCard.astro';
+import { listGames } from '../../lib/game-data';
+
+export const prerender = false;
+
+const games = await listGames();
+const totals = games.reduce(
+  (acc, game) => ({ images: acc.images + game.imageCount, tracks: acc.tracks + game.trackCount }),
+  { images: 0, tracks: 0 },
+);
+---
+
+<Base
+  title="收藏目录 · 雪华的小廟"
+  description={`雪华的小廟收藏目录，共 ${games.length} 个收藏、${totals.images} 张 CG 与 ${totals.tracks} 首音乐。`}
+>
+  <section class="page-head container">
+    <nav class="page-head__crumbs" aria-label="面包屑">
+      <a href="/">← 返回首页</a>
+      <span aria-hidden="true">/</span>
+      <span>收藏目录</span>
+    </nav>
+
+    <p class="eyebrow">COLLECTIONS</p>
+    <h1 class="page-head__title">收藏目录</h1>
+    <p class="page-head__lead">所有归档的作品与个人收藏，按条目编号排列。</p>
+
+    <ul class="page-head__stats">
+      <li>
+        <strong>{games.length}</strong>
+        <span>个条目</span>
+      </li>
+      <li>
+        <strong>{totals.images}</strong>
+        <span>张 CG</span>
+      </li>
+      <li>
+        <strong>{totals.tracks}</strong>
+        <span>首音乐</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="collection container">
+    {
+      games.length > 0 ? (
+        <div class="collection__grid">
+          {games.map((game) => (
+            <GameCard game={game} />
+          ))}
+        </div>
+      ) : (
+        <p class="empty">
+          没有读到任何收藏数据。请确认 <code>GAME_DATA_DIR</code> 指向包含 <code>game.json</code> 的收藏目录。
+        </p>
+      )
+    }
+  </section>
+</Base>
+
+<style>
+  .page-head {
+    padding-top: clamp(22px, 3.6vw, 38px);
+  }
+
+  .page-head__crumbs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: clamp(22px, 3vw, 34px);
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .page-head__crumbs a {
+    transition: color 0.2s var(--ease);
+  }
+
+  .page-head__crumbs a:hover {
+    color: var(--accent);
+  }
+
+  .page-head__title {
+    font-size: clamp(30px, 4.4vw, 46px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  .page-head__lead {
+    max-width: 44em;
+    margin-top: 10px;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+
+  .page-head__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .page-head__stats li {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--panel-soft);
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+
+  .page-head__stats strong {
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .collection {
+    margin-top: clamp(26px, 3.6vw, 40px);
+  }
+
+  .collection__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+    gap: clamp(14px, 1.7vw, 22px);
+  }
+
+  .empty code {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--panel-soft);
+    font-size: 12px;
+  }
+
+  @media (max-width: 520px) {
+    .collection__grid {
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+  }
+</style>

@@ -4,7 +4,10 @@
 
 ## 功能
 
-- **首页**：Banner 首屏（深浅色主题各一张背景图）、全站统计（收藏数 / CG 数 / 曲目数）与收藏卡片目录。`000`（个人收藏）固定在最前，其余按编号倒序。
+- **首页**：介绍页，Banner 首屏（深浅色主题各一张背景图）、收藏统计（收藏数 / CG 数 / 曲目数，不含 `000`）与站点简介，并提供进入收藏目录、图集、音乐收藏的入口。
+- **收藏目录**（`/collections/`）：全部收藏卡片（不含 `000`），按编号倒序。
+- **图集**（`/gallery/`）：展示 `000` 中归档的 CG，支持灯箱预览。
+- **音乐收藏**（`/music/`）：展示 `000` 中归档的曲目，可配合全局播放器连续收听。
 - **收藏详情**：封面与简介（长简介可展开）、CG 图集（灯箱，支持方向键、左右滑动、预加载相邻图）、音乐列表（专辑封面、曲目来源、缺失/待补充标注、播放全部）。
 - **全局音乐播放器**：固定在右下角，切换页面时**不中断播放**（View Transitions + `transition:persist`），进度、音量面板状态与当前曲目存入 `localStorage`，刷新后可从上次位置继续。
 - **Live2D 看板**：暂时下线（`src/config.ts` 中 `features.live2d = false`）。代码与模型保留在 `src/components/Live2D.astro`、`src/scripts/live2d.ts`、`public/live2d`，重做时把开关改为 `true` 并重新构建即可。
@@ -34,7 +37,10 @@ src/
 ├── layouts/Base.astro 主题、View Transitions、全局组件挂载
 ├── lib/game-data.ts   读取并规范化收藏数据（含 mtime 缓存）
 ├── pages/
-│   ├── index.astro            收藏目录
+│   ├── index.astro            首页（介绍与入口）
+│   ├── collections/index.astro 收藏目录
+│   ├── gallery/index.astro    图集（展示 000 的 CG）
+│   ├── music/index.astro      音乐收藏（展示 000 的曲目）
 │   ├── game/[id].astro        收藏详情
 │   ├── media/[...path].ts     本地媒体代理（Range / ETag）
 │   └── 404.astro
@@ -59,6 +65,7 @@ game/{id}/
 └── cover.json     可选：{ cover?, albums?: [{ directory, cover }] }
 ```
 
-- 媒体地址支持 `http(s)` 外链，也支持相对路径（如 `cg/01.jpg`、`/game/000/bgm/专辑/01.mp3`），本地媒体统一通过 `/media/...` 输出。
+- 媒体地址支持 `http(s)` 外链，也支持相对路径（如 `cg/01.jpg`、`/game/000/bgm/专辑/01.mp3`），本地媒体统一通过 `/media/...` 输出；当前收藏数据统一使用远程地址。
+- 音乐 `src` 统一为 `https://www.xuehua-media.cc.cd/` + URL 编码后的文件名（不含目录）。普通游戏的曲目未写 `source` / `album` 时，页面默认显示游戏标题；`000` 的新增曲目由生成器按专辑子目录写入 `album`。
 - `src` 为空的曲目显示为「待补充」，本地文件不存在的曲目显示为「文件缺失」并禁用播放。
 - 没有 `game.json` 的目录（如 `game/scripts`、未归档的 `035` / `036`）会被自动忽略；解析失败的 JSON 会在服务端输出警告而不是让页面崩溃。

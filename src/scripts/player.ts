@@ -69,7 +69,20 @@ class Player {
   /* ---------------------------------------------- 外部接口 */
 
   loadPlaylist(playlist: Playlist) {
-    if (this.playlist?.gameId === playlist.gameId && this.playlist.tracks.length > 0) return;
+    if (this.playlist?.gameId === playlist.gameId) {
+      if (JSON.stringify(this.playlist.tracks) === JSON.stringify(playlist.tracks)) return;
+
+      // 同一收藏的曲目数据可能已更新（例如修正媒体链接），刷新列表但保留当前曲目。
+      const current = this.track();
+      this.playlist = playlist;
+      const bySrc = current ? playlist.tracks.findIndex((track) => track.src === current.src) : -1;
+      const byName = current ? playlist.tracks.findIndex((track) => track.name === current.name) : -1;
+      this.index = bySrc >= 0 ? bySrc : byName;
+      this.render();
+      this.syncRows();
+      this.persist();
+      return;
+    }
 
     this.playlist = playlist;
     this.index = -1;
@@ -267,7 +280,14 @@ class Player {
   }
 
   private async selectPlaylistAndPlay(playlist: Playlist, index: number) {
-    if (this.playlist?.gameId === playlist.gameId && this.index === index) {
+    const current = this.playlist?.tracks[this.index];
+    const target = playlist.tracks[index];
+
+    if (
+      this.playlist?.gameId === playlist.gameId &&
+      this.index === index &&
+      current?.src === target?.src
+    ) {
       this.toggle();
       return;
     }
@@ -292,11 +312,15 @@ class Player {
 
   /** 首次进入收藏页时把曲目表挂到播放器上，但不打断正在播放的其他收藏。 */
   private adoptPage() {
-    if (this.playlist) return;
-
     const section = document.querySelector<HTMLElement>('[data-tracks]');
     const playlist = section ? readPlaylist(section) : null;
     if (!playlist) return;
+
+    if (this.playlist) {
+      // 同一收藏的页面数据可能已更新，刷新列表；其他收藏保持当前播放不变。
+      if (this.playlist.gameId === playlist.gameId) this.loadPlaylist(playlist);
+      return;
+    }
 
     this.playlist = playlist;
     this.render();

@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import TrackList from '../../components/TrackList.astro';
+import { getGame } from '../../lib/game-data';
+
+export const prerender = false;
+
+const game = await getGame('000');
+---
+
+<Base
+  title="音乐收藏 · 雪华的小廟"
+  description={`雪华的小廟音乐收藏，共 ${game?.tracks.length ?? 0} 首曲目。`}
+>
+  <section class="music-page container">
+    <nav class="page-crumbs" aria-label="面包屑">
+      <a href="/">← 返回首页</a>
+      <span aria-hidden="true">/</span>
+      <span>音乐收藏</span>
+    </nav>
+
+    {
+      game ? (
+        <TrackList game={game} headingLevel="h1" lead="个人收藏（000）中归档的曲目。" />
+      ) : (
+        <>
+          <h1 class="sr-only">音乐收藏</h1>
+          <p class="empty">收藏数据暂时不可用。</p>
+        </>
+      )
+    }
+  </section>
+</Base>
+
+<style>
+  .music-page {
+    padding-top: clamp(22px, 3.6vw, 38px);
+  }
+
+  .page-crumbs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: clamp(22px, 3vw, 34px);
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .page-crumbs a {
+    transition: color 0.2s var(--ease);
+  }
+
+  .page-crumbs a:hover {
+    color: var(--accent);
+  }
+</style>

@@ -2,9 +2,12 @@
 type Props = {
   images: string[];
   title?: string;
+  headingLevel?: 'h1' | 'h2';
+  lead?: string;
 };
 
-const { images, title = 'CG 图集' } = Astro.props;
+const { images, title = 'CG 图集', headingLevel = 'h2', lead } = Astro.props;
+const Heading = headingLevel;
 ---
 
 {
@@ -13,7 +16,8 @@ const { images, title = 'CG 图集' } = Astro.props;
       <div class="section-head">
         <div>
           <p class="eyebrow">GALLERY</p>
-          <h2>{title}</h2>
+          <Heading>{title}</Heading>
+          {lead && <p class="gallery__lead">{lead}</p>}
         </div>
         <p class="section-count">{images.length} 张</p>
       </div>
@@ -55,6 +59,13 @@ const { images, title = 'CG 图集' } = Astro.props;
 }
 
 <style>
+  .gallery__lead {
+    margin-top: 8px;
+    max-width: 48em;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
   .gallery__grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
