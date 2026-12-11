@@ -97,7 +97,7 @@ class Player {
     if (!track || !this.playlist) return;
 
     if (track.available === false || !track.src) {
-      this.showError('这首曲目暂时没有可用的音频文件。');
+      this.showError('这首暂时放不出来。');
       return;
     }
 
@@ -121,7 +121,7 @@ class Player {
       if (token !== this.playToken) return;
       console.warn('[player] 播放失败', error);
       this.root!.classList.remove('is-playing');
-      this.showError('播放失败，请检查音频地址或网络连接。');
+      this.showError('这首暂时放不出来。');
       this.syncRows();
     }
 
@@ -240,7 +240,7 @@ class Player {
     audio.addEventListener('error', () => {
       if (!audio.currentSrc) return;
       this.root!.classList.remove('is-playing');
-      this.showError('音频加载失败，请稍后再试。');
+      this.showError('没能加载出来，刷新一下试试。');
       this.syncRows();
     });
   }
@@ -365,7 +365,7 @@ class Player {
 
     if (source) {
       source.textContent =
-        track?.source || (this.playlist ? this.playlist.title : '从收藏页选择一首曲目');
+        track?.source || (this.playlist ? this.playlist.title : '选一首开始听');
     }
 
     this.renderProgress();

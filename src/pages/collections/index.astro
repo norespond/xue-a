@@ -6,18 +6,21 @@ import { listGames } from '../../lib/game-data';
 const games = await listGames();
 ---
 
-<Base title="收藏目录 · 雪华的小廟" description="雪华的小廟收藏目录，大部分条目按游戏分类，也收录其他来源的作品。">
+<Base
+  title="游戏收藏｜雪华的小廟"
+  description="游戏收藏｜按作品整理的 GalGame 收藏，每部作品一页，附带 CG 与曲目。"
+>
   <section class="page-head container">
     <nav class="page-head__crumbs" aria-label="面包屑">
       <a href="/">← 返回首页</a>
       <span aria-hidden="true">/</span>
-      <span>收藏目录</span>
+      <span>游戏收藏</span>
     </nav>
 
     <p class="eyebrow">COLLECTIONS</p>
-    <h1 class="page-head__title">收藏目录</h1>
+    <h1 class="page-head__title">游戏收藏</h1>
     <p class="page-head__lead">
-      归档的收藏按条目编号排列，大部分是游戏，也有少量其他来源的合集。
+      一部作品一页，CG 与曲目都收在各自的页面里。按编号排列，新收的在前面。
     </p>
   </section>
 
@@ -30,9 +33,7 @@ const games = await listGames();
           ))}
         </div>
       ) : (
-        <p class="empty">
-          没有读到任何收藏数据。请确认 <code>GAME_DATA_DIR</code> 指向包含 <code>game.json</code> 的收藏目录。
-        </p>
+        <p class="empty">这里还没有东西</p>
       )
     }
   </section>

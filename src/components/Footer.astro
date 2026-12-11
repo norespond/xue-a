@@ -7,8 +7,12 @@ const year = new Date().getFullYear();
     <a class="site-footer__brand" href="/" aria-label="返回首页">
       <img src="/images/logo.png" alt="雪华的小廟" width="290" height="90" loading="lazy" />
     </a>
-    <p class="site-footer__note">把喜欢的故事、CG 与旋律，安静地收在这里。</p>
-    <p class="site-footer__meta">Copyright © {year} 雪华的小廟 · 以喜欢的方式收藏</p>
+    <p class="site-footer__note">通关之后，留下的都收在这里。</p>
+    <p class="site-footer__meta">© {year} 雪华的小廟 · 个人整理，仅作私人收藏与分享</p>
+    <p class="site-footer__notice">
+      图片与音频版权归原作者及发行商所有，如有问题请联系
+      <a href="mailto:XZN259750@outlook.com">XZN259750@outlook.com</a>，会尽快处理。
+    </p>
   </div>
 </footer>
 
@@ -55,5 +59,23 @@ const year = new Date().getFullYear();
     color: var(--muted);
     font-size: 12px;
     letter-spacing: 0.02em;
+  }
+
+  .site-footer__notice {
+    max-width: 46em;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    opacity: 0.78;
+  }
+
+  .site-footer__notice a {
+    color: var(--accent);
+    transition: opacity 0.2s var(--ease);
+  }
+
+  .site-footer__notice a:hover {
+    opacity: 0.8;
   }
 </style>

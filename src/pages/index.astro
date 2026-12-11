@@ -4,8 +4,8 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base
-  title="雪华的小廟 · 私人收藏"
-  description="雪华的小廟是一个私人收藏站，收藏内容以 GalGame 为主，也收录其他来源的 CG 与音乐，因此大部分条目按游戏分类。"
+  title="雪华的小廟"
+  description="雪华的小廟，一个安静的 GalGame 个人收藏站，收着喜欢的故事、CG 与音乐。"
 >
   <script is:inline>
     // 只预加载当前主题的横幅，避免同时下载两张 200KB 背景
@@ -27,12 +27,13 @@ import Base from '../layouts/Base.astro';
       <p class="hero__eyebrow">A PERSONAL COLLECTION ARCHIVE</p>
       <h1 class="hero__title">雪华的小廟</h1>
       <p class="hero__lead">
-        把喜欢的故事、CG 与旋律，安静地收在这里。收藏以 GalGame 为主，也收一些零散的作品与片段。
+        通关之后，故事合上了，画面和旋律还留着。<br />
+        我把它们收在这里。
       </p>
 
       <div class="hero__actions">
         <a class="hero__cta" href="/collections/">
-          进入收藏目录
+          翻开收藏
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" /></svg>
         </a>
         <a class="hero__cta hero__cta--ghost" href="#about">关于这里</a>
@@ -46,24 +47,24 @@ import Base from '../layouts/Base.astro';
         <p class="eyebrow">ABOUT</p>
         <h2>关于这里</h2>
       </div>
-      <p class="section-count">一个小型私人收藏馆</p>
+      <p class="section-count">还在慢慢整理</p>
     </div>
 
     <div class="about__grid">
       <div class="about__copy">
-        <p>雪华的小廟 是一个非公开的私人收藏站，用来存放喜欢过的东西：CG、音乐，以及它们所属的作品。</p>
+        <p>雪华的小廟是我自己的收藏处，放的是喜欢过的东西：GalGame 的 CG 与音乐，以及它们所属的作品。</p>
         <p>
-          收藏里多数是 GalGame，所以大部分条目按游戏分类；也有不少 CG 与音乐来自其他作品，甚至已经说不清出处，
-          这些就单独放在「图集」和「音乐收藏」里。
+          大部分条目按游戏归档，点进去就是这部作品的 CG 和曲目。也有一些图和歌已经说不清出处，或者来自零散的作品，
+          它们单独放在「图集」和「音乐」里。
         </p>
-        <p>这里不追新，也不追求完整，只把真正想留下的东西慢慢归档。播放器会在页面之间保持播放。</p>
+        <p>这里不追新，也不求齐全。只留下真正想再看一遍、再听一遍的东西，整理得很慢。</p>
       </div>
 
       <ul class="about__list">
-        <li><span>01</span>按游戏分类的收藏目录</li>
-        <li><span>02</span>可放大的 CG 图集</li>
-        <li><span>03</span>跨页不中断的音乐播放器</li>
-        <li><span>04</span>深色 / 浅色主题与飘雪</li>
+        <li><span>01</span>一部作品一页，CG 与曲目放在一起</li>
+        <li><span>02</span>CG 可以点开放大，左右键或滑动翻页</li>
+        <li><span>03</span>换页不断歌，可以边逛边听</li>
+        <li><span>04</span>深浅两种主题，还可以开关飘雪</li>
       </ul>
     </div>
   </section>
@@ -72,29 +73,29 @@ import Base from '../layouts/Base.astro';
     <div class="section-head">
       <div>
         <p class="eyebrow">EXPLORE</p>
-        <h2>开始浏览</h2>
+        <h2>随便逛逛</h2>
       </div>
     </div>
 
     <div class="entry-grid">
       <a class="entry" href="/collections/">
         <span class="entry__tag">COLLECTIONS</span>
-        <span class="entry__title">收藏目录</span>
-        <span class="entry__desc">大部分按游戏分类的条目，附各自的 CG 与音乐。</span>
+        <span class="entry__title">游戏收藏</span>
+        <span class="entry__desc">按作品整理，每部作品一页，附带它的 CG 与曲目。</span>
         <span class="entry__arrow" aria-hidden="true">→</span>
       </a>
 
       <a class="entry" href="/gallery/">
         <span class="entry__tag">GALLERY</span>
         <span class="entry__title">CG 图集</span>
-        <span class="entry__desc">没有归入具体游戏的 CG，可在灯箱里放大浏览。</span>
+        <span class="entry__desc">不属于某一部作品的零散 CG，点开可以放大慢慢看。</span>
         <span class="entry__arrow" aria-hidden="true">→</span>
       </a>
 
       <a class="entry" href="/music/">
         <span class="entry__tag">SOUNDTRACK</span>
         <span class="entry__title">音乐收藏</span>
-        <span class="entry__desc">没有归入具体游戏的曲目，可配合全局播放器连续收听。</span>
+        <span class="entry__desc">没归入具体作品的曲子，点一首开始，换页也不停。</span>
         <span class="entry__arrow" aria-hidden="true">→</span>
       </a>
     </div>

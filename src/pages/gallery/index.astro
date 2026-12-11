@@ -7,7 +7,7 @@ const game = await getGame('000');
 const images = game?.images ?? [];
 ---
 
-<Base title="CG 图集 · 雪华的小廟" description="雪华的小廟 CG 图集，收录没有归入具体游戏的 CG。">
+<Base title="CG 图集｜雪华的小廟" description="不属于某一部作品的零散 CG，点开可以放大浏览。">
   <section class="gallery-page container">
     <nav class="page-crumbs" aria-label="面包屑">
       <a href="/">← 返回首页</a>
@@ -17,11 +17,15 @@ const images = game?.images ?? [];
 
     {
       images.length > 0 ? (
-        <Gallery images={images} headingLevel="h1" lead="没有归入具体游戏的 CG。" />
+        <Gallery
+          images={images}
+          headingLevel="h1"
+          lead="不属于某一部作品的零散 CG。点开可以放大，用左右键或滑动翻页。"
+        />
       ) : (
         <>
           <h1 class="sr-only">CG 图集</h1>
-          <p class="empty">暂时没有可展示的 CG。</p>
+          <p class="empty">这里还没有东西</p>
         </>
       )
     }
