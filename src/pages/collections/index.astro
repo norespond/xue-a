@@ -3,8 +3,6 @@ import Base from '../../layouts/Base.astro';
 import GameCard from '../../components/GameCard.astro';
 import { listGames } from '../../lib/game-data';
 
-export const prerender = false;
-
 const games = await listGames();
 ---
 

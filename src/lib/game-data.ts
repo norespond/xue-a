@@ -84,68 +84,17 @@ function text(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-function decodeSegment(segment: string): string {
-  try {
-    return decodeURIComponent(segment);
-  } catch {
-    return segment;
-  }
-}
-
-function encodeSegment(segment: string): string {
-  return encodeURIComponent(decodeSegment(segment));
-}
-
-/** 把 game.json 里记录的媒体地址统一成可直接放进 src 的 URL。 */
-export function mediaUrl(gameId: string, value: string): string {
+/** Accept HTTPS URLs from JSON unchanged; never derive a local media proxy path. */
+function httpsMediaUrl(value: string): string {
   const target = text(value);
-  if (!target) return '';
-  if (/^(?:https?:)?\/\//i.test(target) || target.startsWith('data:')) return target;
-
-  let relative = target.replace(/^\/+/, '');
-  const gamePrefix = `game/${gameId}/`;
-  if (relative.toLowerCase().startsWith(gamePrefix.toLowerCase())) {
-    relative = relative.slice(gamePrefix.length);
-  }
-
-  const encoded = relative
-    .split(/[\\/]+/)
-    .filter(Boolean)
-    .map(encodeSegment)
-    .join('/');
-
-  return encoded ? `/media/${encodeSegment(gameId)}/${encoded}` : '';
-}
-
-function relativeInsideGame(gameId: string, value: string): string | null {
-  let relative = text(value).split('#')[0].split('?')[0].replace(/^\/+/, '');
-  if (!relative) return null;
-
-  const gamePrefix = `game/${gameId}/`;
-  if (relative.toLowerCase().startsWith(gamePrefix.toLowerCase())) {
-    relative = relative.slice(gamePrefix.length);
-  }
-
-  const base = path.resolve(gameRoot, gameId);
-  const resolved = path.resolve(base, decodeSegment(relative));
-  if (resolved !== base && !resolved.startsWith(`${base}${path.sep}`)) return null;
-
-  return path.relative(base, resolved);
-}
-
-async function localFileExists(gameId: string, value: string): Promise<boolean> {
-  const relative = relativeInsideGame(gameId, value);
-  if (!relative) return false;
-
   try {
-    return (await stat(path.join(gameRoot, gameId, relative))).isFile();
+    return new URL(target).protocol === 'https:' ? target : '';
   } catch {
-    return false;
+    return '';
   }
 }
 
 async function resolveTrack(
-  gameId: string,
   raw: RawTrack,
   albumCovers: Map<string, string>,
   fallbackCover: string,
@@ -153,18 +102,13 @@ async function resolveTrack(
   const name = text(raw.name) || text(raw.title) || '未命名曲目';
   const album = text(raw.album);
   const coverRaw = text(raw.cover) || (album ? albumCovers.get(album) ?? '' : '') || fallbackCover;
-  const base = { name, cover: mediaUrl(gameId, coverRaw), source: text(raw.source) || album, album };
+  const base = { name, cover: httpsMediaUrl(coverRaw), source: text(raw.source) || album, album };
   const srcRaw = text(raw.src);
 
   if (!srcRaw) return { ...base, src: '', available: false, pending: true };
-  if (/^https?:\/\//i.test(srcRaw)) return { ...base, src: srcRaw, available: true, pending: false };
+  const src = httpsMediaUrl(srcRaw);
 
-  return {
-    ...base,
-    src: mediaUrl(gameId, srcRaw),
-    available: await localFileExists(gameId, srcRaw),
-    pending: false,
-  };
+  return { ...base, src, available: Boolean(src), pending: false };
 }
 
 async function readCoverFile(gameId: string): Promise<RawCoverFile | null> {
@@ -217,7 +161,7 @@ export async function listGames(): Promise<GameCard[]> {
           kind: text(game.kind) || 'game',
           title: text(game.title) || `收藏 ${id}`,
           summary: typeof game.summary === 'string' ? game.summary.trim() : '',
-          cover: mediaUrl(id, text(game.cover)),
+          cover: httpsMediaUrl(text(game.cover)),
         };
       }),
   );
@@ -243,13 +187,13 @@ export async function getGame(id: string): Promise<GameDetail | null> {
   const bgmCover = text(bgm?.cover) || text(coverFile?.cover);
 
   const images = (Array.isArray(cg?.images) ? cg.images : [])
-    .map((image) => mediaUrl(id, text(image)))
+    .map((image) => httpsMediaUrl(text(image)))
     .filter(Boolean);
 
   const tracks = await Promise.all(
     (Array.isArray(bgm?.tracks) ? bgm.tracks : [])
       .filter((track) => track && typeof track === 'object')
-      .map((track) => resolveTrack(id, track, albumCovers, bgmCover || coverRaw)),
+      .map((track) => resolveTrack(track, albumCovers, bgmCover || coverRaw)),
   );
 
   return {
@@ -257,7 +201,7 @@ export async function getGame(id: string): Promise<GameDetail | null> {
     kind: text(game.kind) || 'game',
     title: text(game.title) || `收藏 ${id}`,
     summary: typeof game.summary === 'string' ? game.summary.trim() : '',
-    cover: mediaUrl(id, coverRaw),
+    cover: httpsMediaUrl(coverRaw),
     images,
     tracks,
   };

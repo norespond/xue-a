@@ -2,17 +2,17 @@
 import Base from '../../layouts/Base.astro';
 import Gallery from '../../components/Gallery.astro';
 import TrackList from '../../components/TrackList.astro';
-import { getGame } from '../../lib/game-data';
+import { listGames, getGame } from '../../lib/game-data';
 
-export const prerender = false;
+export async function getStaticPaths() {
+  const games = await listGames();
+  return games.map((game) => ({ params: { id: game.id } }));
+}
 
 const { id } = Astro.params;
 const game = id ? await getGame(id) : null;
 
-if (!game) {
-  Astro.response.status = 404;
-  return Astro.rewrite('/404');
-}
+if (!game) throw new Error(`无法读取收藏 ${id} 的数据`);
 
 const isCollection = game.kind === 'collection';
 const paragraphs = game.summary

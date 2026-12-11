@@ -26,3 +26,7 @@ pnpm-debug.log*
 # python bytecode
 __pycache__/
 *.py[cod]
+
+# cloudflare / wrangler
+.wrangler/
+.dev.vars

@@ -12,7 +12,6 @@ const Heading = headingLevel;
 
 const playable = game.tracks.filter((track) => track.available).length;
 const pending = game.tracks.filter((track) => track.pending).length;
-const missing = game.tracks.length - playable - pending;
 // 普通游戏未写 source/album 时，曲目来源默认显示游戏标题。
 const fallbackSource = game.kind === 'collection' ? '' : game.title;
 
@@ -78,16 +77,11 @@ const payload = {
             <span class="track__text">
               <span class="track__name">{track.name}</span>
               <span class="track__sub">
-                {track.source ||
-                  (track.pending
-                    ? '待补充音频地址'
-                    : !track.available
-                      ? '本地音频文件缺失'
-                      : fallbackSource || '来源未注明')}
+                {track.source || (track.pending ? '待补充音频地址' : fallbackSource || '来源未注明')}
               </span>
             </span>
 
-            {!track.available && <span class="track__badge">{track.pending ? '待补充' : '文件缺失'}</span>}
+            {track.pending && <span class="track__badge">待补充</span>}
 
             <button
               class="track__play"
@@ -110,14 +104,7 @@ const payload = {
     )
   }
 
-  {
-    (pending > 0 || missing > 0) && (
-      <p class="tracks__note">
-        {pending > 0 && '有曲目还在等待音频地址。'}
-        {missing > 0 && '有曲目的本地音频文件不存在。'}
-      </p>
-    )
-  }
+  {pending > 0 && <p class="tracks__note">有曲目还在等待音频地址。</p>}
 </section>
 
 <style>

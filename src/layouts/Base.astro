@@ -3,8 +3,6 @@ import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Player from '../components/Player.astro';
-import Live2D from '../components/Live2D.astro';
-import { features } from '../config';
 import '../styles/global.css';
 
 type Props = {
@@ -17,9 +15,9 @@ const {
   description = '雪华的小廟 · 私人收藏，内容以 GalGame 为主，也收录其他来源的 CG 与音乐。',
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href;
-const cover = new URL('/images/og.jpg', Astro.url.origin).href;
-const live2d = features.live2d;
+// 静态构建没有真实域名，未配置 site 时不输出绝对地址，避免写死 localhost。
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : '';
+const cover = Astro.site ? new URL('/images/og.jpg', Astro.site).href : '';
 ---
 
 <!doctype html>
@@ -30,7 +28,7 @@ const live2d = features.live2d;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#080a12" />
-    <link rel="canonical" href={canonical} />
+    {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon/favicon-96x96.png" type="image/png" sizes="96x96" />
@@ -41,7 +39,7 @@ const live2d = features.live2d;
     <meta property="og:site_name" content="雪华的小廟" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={cover} />
+    {cover && <meta property="og:image" content={cover} />}
     <meta name="twitter:card" content="summary_large_image" />
 
     <ClientRouter />
@@ -72,7 +70,6 @@ const live2d = features.live2d;
 
     <Footer />
     <Player />
-    {live2d && <Live2D />}
 
     <canvas class="snow-canvas" data-snow data-enabled="false" aria-hidden="true" transition:persist="ga-snow"></canvas>
 

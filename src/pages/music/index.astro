@@ -3,8 +3,6 @@ import Base from '../../layouts/Base.astro';
 import TrackList from '../../components/TrackList.astro';
 import { getGame } from '../../lib/game-data';
 
-export const prerender = false;
-
 const game = await getGame('000');
 ---
 
